@@ -1,9 +1,7 @@
 # Business Intelligence Research Agent
 
 A multi-agent research pipeline that turns a business/market question into
-a structured Business Intelligence report (Executive Summary, Market
-Overview, Competitor Analysis, Trends, Opportunities, Risks,
-Contradictions, Sources, Confidence Score).
+a structured Business Intelligence report.
 
 Built to run entirely on **CPU** using **free-tier APIs**:
 
@@ -12,7 +10,7 @@ Built to run entirely on **CPU** using **free-tier APIs**:
 | LLM               | **Groq** (`llama-3.3-70b-versatile`) | Free tier, inference runs on Groq's servers, not your CPU     |
 | Web search        | **Tavily**                           | Free tier (1000 searches/mo), built for LLM/RAG agents        |
 | Embeddings        | `sentence-transformers/all-MiniLM-L6-v2` | ~80MB, embeds instantly on CPU                            |
-| Vector store      | **Chroma** (local, file-based)       | No server, no GPU, persists to `./data/vectorstore`           |
+| Vector store      | **Chroma** (local, file-based)       | No server, no GPU     
 | Orchestration     | **LangGraph**                        | Graph-based Plan → Search → Review → Search Again → Write     |
 | DB                | SQLite (SQLAlchemy)                  | Zero-config session/report tracking, swap for Postgres later  |
 | API               | FastAPI                              | `/research/run` endpoint + session history                    |
@@ -41,7 +39,7 @@ Planner  <-> Researcher   FactChecker   Critic  -> Writer -> Report
 - **Writer** — synthesizes everything into the final markdown report and
   extracts a numeric confidence score.
 
-## Project layout (MLOps-style)
+## Project layout 
 
 ```
 research-agent/
