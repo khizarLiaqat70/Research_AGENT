@@ -1,0 +1,186 @@
+2026-07-13 07:01:07 | WARNING  | src.llm.client:__init__:23 - GROQ_API_KEY is not set — LLM calls will fail until you add it to .env
+2026-07-13 07:01:13 | WARNING  | src.llm.client:__init__:23 - GROQ_API_KEY is not set — LLM calls will fail until you add it to .env
+2026-07-13 14:11:42 | INFO     | src.pipeline.graph:run_research:67 - Starting research run: Competitive landscape for no-code app builders
+2026-07-13 14:11:42 | INFO     | src.agents.planner:plan_initial_queries:49 - Planned 4 initial queries
+2026-07-13 14:11:48 | INFO     | src.tools.search:search_web:46 - Query 'no-code app builder market size 2022-2025' -> 5 results
+2026-07-13 14:11:51 | INFO     | src.tools.search:search_web:46 - Query 'top no-code app development platforms 2024' -> 5 results
+2026-07-13 14:11:53 | INFO     | src.tools.search:search_web:46 - Query 'recent trends in no-code app building industry 2023' -> 5 results
+2026-07-13 14:11:57 | INFO     | src.tools.search:search_web:46 - Query 'no-code app builder market competitive landscape North America 2024' -> 5 results
+2026-07-13 14:11:57 | INFO     | src.tools.embeddings:_model:20 - Loading embedding model 'sentence-transformers/all-MiniLM-L6-v2' (CPU)
+2026-07-13 14:12:04 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 64 chunks into 'business_intel_research'
+2026-07-13 14:12:04 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 64 chunks
+2026-07-13 14:12:05 | INFO     | src.agents.planner:review_and_replan:73 - Loop 1: enough_info=False, gap_queries=['regional market share of no-code app builders', 'recent revenue numbers for top no-code app builders', 'competitor analysis of no-code app builders by industry', 'market size forecast for no-code app builders beyond 2025']
+2026-07-13 14:12:09 | INFO     | src.tools.search:search_web:46 - Query 'regional market share of no-code app builders' -> 5 results
+2026-07-13 14:12:13 | INFO     | src.tools.search:search_web:46 - Query 'recent revenue numbers for top no-code app builders' -> 5 results
+2026-07-13 14:12:18 | INFO     | src.tools.search:search_web:46 - Query 'competitor analysis of no-code app builders by industry' -> 5 results
+2026-07-13 14:12:21 | INFO     | src.tools.search:search_web:46 - Query 'market size forecast for no-code app builders beyond 2025' -> 5 results
+2026-07-13 14:12:23 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 61 chunks into 'business_intel_research'
+2026-07-13 14:12:23 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 61 chunks
+2026-07-13 14:12:27 | INFO     | src.agents.fact_checker:retrieve_and_fact_check:50 - Retrieved 10 chunks, extracted 8 claims
+2026-07-13 14:12:28 | INFO     | src.agents.critic:critique:45 - Critic raised 5 notes, 5 missing viewpoints
+2026-07-13 14:12:31 | INFO     | src.agents.writer:write_report:83 - Report written, confidence=80%, sources=28
+2026-07-13 14:12:31 | INFO     | src.pipeline.graph:run_research:70 - Research run complete
+2026-07-13 14:22:09 | INFO     | src.pipeline.graph:run_research:67 - Starting research run: Best Freelancing Gigs
+2026-07-13 14:22:10 | INFO     | src.agents.planner:plan_initial_queries:49 - Planned 4 initial queries
+2026-07-13 14:22:14 | INFO     | src.tools.search:search_web:46 - Query 'global freelancing market size 2022-2025' -> 5 results
+2026-07-13 14:22:16 | INFO     | src.tools.search:search_web:46 - Query 'top freelance platforms 2024' -> 5 results
+2026-07-13 14:22:20 | INFO     | src.tools.search:search_web:46 - Query 'emerging trends in freelance work US 2023' -> 5 results
+2026-07-13 14:22:24 | INFO     | src.tools.search:search_web:46 - Query 'future of freelancing industry Europe competitive landscape 2024' -> 5 results
+2026-07-13 14:22:24 | INFO     | src.tools.embeddings:_model:20 - Loading embedding model 'sentence-transformers/all-MiniLM-L6-v2' (CPU)
+2026-07-13 14:22:31 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 62 chunks into 'business_intel_research'
+2026-07-13 14:22:31 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 62 chunks
+2026-07-13 14:22:31 | INFO     | src.agents.planner:review_and_replan:73 - Loop 1: enough_info=False, gap_queries=['regional breakdown of freelance market size by industry', 'competitor analysis of top freelance platforms', 'recent trends in freelance gig economy by country', 'market share of top freelance platforms in 2026']
+2026-07-13 14:22:36 | INFO     | src.pipeline.graph:run_research:67 - Starting research run: Competitive landscape for no-code app builders
+2026-07-13 14:22:36 | INFO     | src.agents.planner:plan_initial_queries:49 - Planned 4 initial queries
+2026-07-13 14:22:37 | INFO     | src.tools.search:search_web:46 - Query 'no-code app builder market size 2022-2025' -> 5 results
+2026-07-13 14:22:38 | INFO     | src.tools.search:search_web:46 - Query 'regional breakdown of freelance market size by industry' -> 5 results
+2026-07-13 14:22:38 | INFO     | src.tools.search:search_web:46 - Query 'top no-code app development platforms 2024' -> 5 results
+2026-07-13 14:22:39 | INFO     | src.tools.search:search_web:46 - Query 'recent trends in no-code app building industry 2023' -> 5 results
+2026-07-13 14:22:40 | INFO     | src.tools.search:search_web:46 - Query 'no-code app builder market competitive landscape North America 2024' -> 5 results
+2026-07-13 14:22:40 | INFO     | src.tools.embeddings:_model:20 - Loading embedding model 'sentence-transformers/all-MiniLM-L6-v2' (CPU)
+2026-07-13 14:22:41 | INFO     | src.tools.search:search_web:46 - Query 'competitor analysis of top freelance platforms' -> 5 results
+2026-07-13 14:22:45 | INFO     | src.tools.search:search_web:46 - Query 'recent trends in freelance gig economy by country' -> 5 results
+2026-07-13 14:22:47 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 64 chunks into 'business_intel_research'
+2026-07-13 14:22:47 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 64 chunks
+2026-07-13 14:22:47 | INFO     | src.tools.search:search_web:46 - Query 'market share of top freelance platforms in 2026' -> 5 results
+2026-07-13 14:22:48 | INFO     | src.agents.planner:review_and_replan:73 - Loop 1: enough_info=False, gap_queries=['regional market share of no-code app builders', 'recent revenue numbers for top no-code app builders', 'competitor analysis of no-code app builders by industry', 'market size forecast for no-code app builders beyond 2025']
+2026-07-13 14:22:48 | INFO     | src.tools.search:search_web:46 - Query 'regional market share of no-code app builders' -> 5 results
+2026-07-13 14:22:49 | INFO     | src.tools.search:search_web:46 - Query 'recent revenue numbers for top no-code app builders' -> 5 results
+2026-07-13 14:22:50 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 67 chunks into 'business_intel_research'
+2026-07-13 14:22:50 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 67 chunks
+2026-07-13 14:22:50 | INFO     | src.tools.search:search_web:46 - Query 'competitor analysis of no-code app builders by industry' -> 5 results
+2026-07-13 14:22:50 | INFO     | src.agents.planner:review_and_replan:73 - Loop 2: enough_info=False, gap_queries=['regional breakdown of freelance market size by industry', 'competitor analysis of top freelance platforms', 'recent trends in freelance workforce demographics', 'market share of top freelance platforms in 2026']
+2026-07-13 14:22:51 | INFO     | src.tools.search:search_web:46 - Query 'market size forecast for no-code app builders beyond 2025' -> 5 results
+2026-07-13 14:22:52 | INFO     | src.tools.search:search_web:46 - Query 'regional breakdown of freelance market size by industry' -> 5 results
+2026-07-13 14:22:52 | INFO     | src.tools.search:search_web:46 - Query 'competitor analysis of top freelance platforms' -> 5 results
+2026-07-13 14:22:54 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 61 chunks into 'business_intel_research'
+2026-07-13 14:22:54 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 61 chunks
+2026-07-13 14:22:54 | INFO     | src.agents.planner:review_and_replan:73 - Loop 2: enough_info=False, gap_queries=['Recent market share of no-code app builders by region', 'Competitor analysis of no-code app builders for specific industries', 'Financial performance of key no-code app builder companies', 'Comparison of features and pricing among top no-code app builders']
+2026-07-13 14:22:55 | INFO     | src.tools.search:search_web:46 - Query 'recent trends in freelance workforce demographics' -> 5 results
+2026-07-13 14:22:56 | INFO     | src.tools.search:search_web:46 - Query 'market share of top freelance platforms in 2026' -> 5 results
+2026-07-13 14:22:58 | INFO     | src.tools.search:search_web:46 - Query 'Recent market share of no-code app builders by region' -> 5 results
+2026-07-13 14:22:59 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 66 chunks into 'business_intel_research'
+2026-07-13 14:22:59 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 66 chunks
+2026-07-13 14:23:00 | INFO     | src.agents.fact_checker:retrieve_and_fact_check:50 - Retrieved 10 chunks, extracted 7 claims
+2026-07-13 14:23:01 | INFO     | src.tools.search:search_web:46 - Query 'Competitor analysis of no-code app builders for specific industries' -> 5 results
+2026-07-13 14:23:01 | INFO     | src.agents.critic:critique:45 - Critic raised 5 notes, 5 missing viewpoints
+2026-07-13 14:23:04 | INFO     | src.agents.writer:write_report:83 - Report written, confidence=80%, sources=38
+2026-07-13 14:23:04 | INFO     | src.pipeline.graph:run_research:70 - Research run complete
+2026-07-13 14:23:05 | INFO     | src.tools.search:search_web:46 - Query 'Financial performance of key no-code app builder companies' -> 5 results
+2026-07-13 14:23:08 | INFO     | src.tools.search:search_web:46 - Query 'Comparison of features and pricing among top no-code app builders' -> 5 results
+2026-07-13 14:23:11 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 64 chunks into 'business_intel_research'
+2026-07-13 14:23:11 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 64 chunks
+2026-07-13 14:23:13 | INFO     | src.agents.fact_checker:retrieve_and_fact_check:50 - Retrieved 10 chunks, extracted 8 claims
+2026-07-13 14:23:14 | INFO     | src.agents.critic:critique:45 - Critic raised 3 notes, 5 missing viewpoints
+2026-07-13 14:23:16 | INFO     | src.agents.writer:write_report:83 - Report written, confidence=70%, sources=35
+2026-07-13 14:23:16 | INFO     | src.pipeline.graph:run_research:70 - Research run complete
+2026-07-13 14:27:11 | INFO     | src.pipeline.graph:run_research:67 - Starting research run: Software houses in pakistan
+2026-07-13 14:27:12 | INFO     | src.agents.planner:plan_initial_queries:49 - Planned 4 initial queries
+2026-07-13 14:27:16 | INFO     | src.tools.search:search_web:46 - Query 'Pakistan software industry market size 2022' -> 5 results
+2026-07-13 14:27:20 | INFO     | src.tools.search:search_web:46 - Query 'top software companies in Pakistan 2023' -> 5 results
+2026-07-13 14:27:24 | INFO     | src.tools.search:search_web:46 - Query 'trends in Pakistan IT sector 2020-2025' -> 5 results
+2026-07-13 14:27:28 | INFO     | src.tools.search:search_web:46 - Query 'Pakistan software export industry growth rate 2022-2027' -> 5 results
+2026-07-13 14:27:28 | INFO     | src.tools.embeddings:_model:20 - Loading embedding model 'sentence-transformers/all-MiniLM-L6-v2' (CPU)
+2026-07-13 14:27:35 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 71 chunks into 'business_intel_research'
+2026-07-13 14:27:35 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 71 chunks
+2026-07-13 14:27:36 | INFO     | src.agents.planner:review_and_replan:73 - Loop 1: enough_info=False, gap_queries=['list of top 5 software companies in Pakistan by revenue', 'recent market share of software companies in Pakistan', 'regional breakdown of software industry in Pakistan', "key competitors in Pakistan's software export market"]
+2026-07-13 14:27:40 | INFO     | src.tools.search:search_web:46 - Query 'list of top 5 software companies in Pakistan by revenue' -> 5 results
+2026-07-13 14:27:43 | INFO     | src.tools.search:search_web:46 - Query 'recent market share of software companies in Pakistan' -> 5 results
+2026-07-13 14:27:48 | INFO     | src.tools.search:search_web:46 - Query 'regional breakdown of software industry in Pakistan' -> 5 results
+2026-07-13 14:27:53 | INFO     | src.tools.search:search_web:46 - Query 'key competitors in Pakistan's software export market' -> 5 results
+2026-07-13 14:27:55 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 68 chunks into 'business_intel_research'
+2026-07-13 14:27:55 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 68 chunks
+2026-07-13 14:27:57 | INFO     | src.agents.planner:review_and_replan:73 - Loop 2: enough_info=False, gap_queries=['list of top 5 software companies in Pakistan by revenue', 'recent market share of software companies in Pakistan', 'regional breakdown of software companies in Pakistan', 'growth prospects of software industry in Pakistan by 2027']
+2026-07-13 14:27:58 | INFO     | src.tools.search:search_web:46 - Query 'list of top 5 software companies in Pakistan by revenue' -> 5 results
+2026-07-13 14:27:59 | INFO     | src.tools.search:search_web:46 - Query 'recent market share of software companies in Pakistan' -> 5 results
+2026-07-13 14:28:02 | INFO     | src.tools.search:search_web:46 - Query 'regional breakdown of software companies in Pakistan' -> 5 results
+2026-07-13 14:28:06 | INFO     | src.tools.search:search_web:46 - Query 'growth prospects of software industry in Pakistan by 2027' -> 5 results
+2026-07-13 14:28:09 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 64 chunks into 'business_intel_research'
+2026-07-13 14:28:09 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 64 chunks
+2026-07-13 14:28:10 | INFO     | src.agents.fact_checker:retrieve_and_fact_check:50 - Retrieved 10 chunks, extracted 8 claims
+2026-07-13 14:28:11 | INFO     | src.agents.critic:critique:45 - Critic raised 5 notes, 5 missing viewpoints
+2026-07-13 14:28:14 | INFO     | src.agents.writer:write_report:83 - Report written, confidence=70%, sources=28
+2026-07-13 14:28:14 | INFO     | src.pipeline.graph:run_research:70 - Research run complete
+2026-07-13 15:25:47 | INFO     | api.main:on_startup:24 - Database initialized, API ready
+2026-07-14 11:57:49 | INFO     | src.pipeline.graph:run_research:67 - Starting research run: Software houses in pakistan
+2026-07-14 11:57:50 | INFO     | src.agents.planner:plan_initial_queries:49 - Planned 4 initial queries
+2026-07-14 11:57:53 | INFO     | src.tools.search:search_web:46 - Query 'Pakistan software industry market size 2022' -> 5 results
+2026-07-14 11:57:57 | INFO     | src.tools.search:search_web:46 - Query 'top software companies in Pakistan 2023' -> 5 results
+2026-07-14 11:58:02 | INFO     | src.tools.search:search_web:46 - Query 'trends in Pakistan IT sector 2020-2025' -> 5 results
+2026-07-14 11:58:05 | INFO     | src.tools.search:search_web:46 - Query 'Pakistan software export revenue growth rate 2020-2022' -> 5 results
+2026-07-14 11:58:05 | INFO     | src.tools.embeddings:_model:20 - Loading embedding model 'sentence-transformers/all-MiniLM-L6-v2' (CPU)
+2026-07-14 11:58:13 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 73 chunks into 'business_intel_research'
+2026-07-14 11:58:13 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 73 chunks
+2026-07-14 11:58:13 | INFO     | src.agents.planner:review_and_replan:73 - Loop 1: enough_info=False, gap_queries=['list of top 10 software houses in Pakistan with revenue', 'recent market share of major software companies in Pakistan', 'regional breakdown of software industry in Pakistan', "key competitors in Pakistan's software export market"]
+2026-07-14 11:58:17 | INFO     | src.tools.search:search_web:46 - Query 'list of top 10 software houses in Pakistan with revenue' -> 5 results
+2026-07-14 11:58:21 | INFO     | src.tools.search:search_web:46 - Query 'recent market share of major software companies in Pakistan' -> 5 results
+2026-07-14 11:58:25 | INFO     | src.tools.search:search_web:46 - Query 'regional breakdown of software industry in Pakistan' -> 5 results
+2026-07-14 11:58:29 | INFO     | src.tools.search:search_web:46 - Query 'key competitors in Pakistan's software export market' -> 5 results
+2026-07-14 11:58:32 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 72 chunks into 'business_intel_research'
+2026-07-14 11:58:32 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 72 chunks
+2026-07-14 11:58:33 | INFO     | src.agents.planner:review_and_replan:73 - Loop 2: enough_info=False, gap_queries=['list of top 10 software houses in Pakistan with revenue', 'recent market share of major software companies in Pakistan', 'regional breakdown of software industry in Pakistan', "key competitors in Pakistan's software export market"]
+2026-07-14 11:58:34 | INFO     | src.tools.search:search_web:46 - Query 'list of top 10 software houses in Pakistan with revenue' -> 5 results
+2026-07-14 11:58:35 | INFO     | src.tools.search:search_web:46 - Query 'recent market share of major software companies in Pakistan' -> 5 results
+2026-07-14 11:58:36 | INFO     | src.tools.search:search_web:46 - Query 'regional breakdown of software industry in Pakistan' -> 5 results
+2026-07-14 11:58:37 | INFO     | src.tools.search:search_web:46 - Query 'key competitors in Pakistan's software export market' -> 5 results
+2026-07-14 11:58:40 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 72 chunks into 'business_intel_research'
+2026-07-14 11:58:40 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 72 chunks
+2026-07-14 11:58:41 | INFO     | src.agents.fact_checker:retrieve_and_fact_check:50 - Retrieved 10 chunks, extracted 5 claims
+2026-07-14 11:58:42 | INFO     | src.agents.critic:critique:45 - Critic raised 5 notes, 5 missing viewpoints
+2026-07-14 11:58:44 | INFO     | src.agents.writer:write_report:83 - Report written, confidence=80%, sources=23
+2026-07-14 11:58:44 | INFO     | src.pipeline.graph:run_research:70 - Research run complete
+2026-07-14 12:14:11 | INFO     | api.main:on_startup:30 - Database initialized, API ready
+2026-07-14 12:14:51 | INFO     | src.pipeline.graph:run_research:67 - Starting research run: Fast food market in pakistan
+2026-07-14 12:14:53 | INFO     | src.agents.planner:plan_initial_queries:49 - Planned 4 initial queries
+2026-07-14 12:14:56 | INFO     | src.tools.search:search_web:46 - Query 'fast food market size in pakistan 2022' -> 5 results
+2026-07-14 12:15:00 | INFO     | src.tools.search:search_web:46 - Query 'top fast food chains in pakistan 2023' -> 5 results
+2026-07-14 12:15:04 | INFO     | src.tools.search:search_web:46 - Query 'pakistan fast food industry trends 2020-2025' -> 5 results
+2026-07-14 12:15:06 | INFO     | src.tools.search:search_web:46 - Query 'regulatory challenges for fast food industry in pakistan 2022' -> 5 results
+2026-07-14 12:15:06 | INFO     | src.tools.embeddings:_model:20 - Loading embedding model 'sentence-transformers/all-MiniLM-L6-v2' (CPU)
+2026-07-14 12:15:14 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 69 chunks into 'business_intel_research'
+2026-07-14 12:15:14 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 69 chunks
+2026-07-14 12:15:15 | INFO     | src.agents.planner:review_and_replan:73 - Loop 1: enough_info=False, gap_queries=['market share of top fast food chains in Pakistan', 'recent sales data of major fast food players in Pakistan', 'regional breakdown of fast food market in Pakistan', 'competitor analysis of food delivery services in Pakistan']
+2026-07-14 12:15:18 | INFO     | src.tools.search:search_web:46 - Query 'market share of top fast food chains in Pakistan' -> 5 results
+2026-07-14 12:15:23 | INFO     | src.tools.search:search_web:46 - Query 'recent sales data of major fast food players in Pakistan' -> 5 results
+2026-07-14 12:15:26 | INFO     | src.tools.search:search_web:46 - Query 'regional breakdown of fast food market in Pakistan' -> 5 results
+2026-07-14 12:15:30 | INFO     | src.tools.search:search_web:46 - Query 'competitor analysis of food delivery services in Pakistan' -> 5 results
+2026-07-14 12:15:33 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 59 chunks into 'business_intel_research'
+2026-07-14 12:15:33 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 59 chunks
+2026-07-14 12:15:33 | INFO     | src.agents.planner:review_and_replan:73 - Loop 2: enough_info=False, gap_queries=['market share of major fast food chains in Pakistan', 'recent sales data of key players in Pakistani fast food market', 'regional breakdown of fast food consumption in Pakistan', 'competitor analysis of food delivery services in Pakistan']
+2026-07-14 12:15:36 | INFO     | src.tools.search:search_web:46 - Query 'market share of major fast food chains in Pakistan' -> 5 results
+2026-07-14 12:15:42 | INFO     | src.tools.search:search_web:46 - Query 'recent sales data of key players in Pakistani fast food market' -> 5 results
+2026-07-14 12:15:45 | INFO     | src.tools.search:search_web:46 - Query 'regional breakdown of fast food consumption in Pakistan' -> 5 results
+2026-07-14 12:15:46 | INFO     | src.tools.search:search_web:46 - Query 'competitor analysis of food delivery services in Pakistan' -> 5 results
+2026-07-14 12:15:48 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 62 chunks into 'business_intel_research'
+2026-07-14 12:15:48 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 62 chunks
+2026-07-14 12:15:50 | INFO     | src.agents.fact_checker:retrieve_and_fact_check:50 - Retrieved 10 chunks, extracted 8 claims
+2026-07-14 12:15:50 | INFO     | src.agents.critic:critique:45 - Critic raised 3 notes, 3 missing viewpoints
+2026-07-14 12:15:53 | INFO     | src.agents.writer:write_report:83 - Report written, confidence=80%, sources=29
+2026-07-14 12:15:53 | INFO     | src.pipeline.graph:run_research:70 - Research run complete
+2026-07-14 12:24:15 | INFO     | src.pipeline.graph:run_research:67 - Starting research run: Best service business under 2 million investment in pakistan
+2026-07-14 12:24:16 | INFO     | src.agents.planner:plan_initial_queries:49 - Planned 4 initial queries
+2026-07-14 12:24:19 | INFO     | src.tools.search:search_web:46 - Query 'small business ideas in Pakistan under 2 million rupees' -> 5 results
+2026-07-14 12:24:24 | INFO     | src.tools.search:search_web:46 - Query 'service industry market size in Pakistan 2022-2025' -> 5 results
+2026-07-14 12:24:27 | INFO     | src.tools.search:search_web:46 - Query 'top service based startups in Pakistan 2020-2022' -> 5 results
+2026-07-14 12:24:33 | INFO     | src.tools.search:search_web:46 - Query 'Pakistan service sector growth trends and challenges 2023' -> 5 results
+2026-07-14 12:24:36 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 68 chunks into 'business_intel_research'
+2026-07-14 12:24:36 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 68 chunks
+2026-07-14 12:24:37 | INFO     | src.agents.planner:review_and_replan:73 - Loop 1: enough_info=False, gap_queries=['top service businesses in Pakistan under 2 million investment', 'recent market share of major service providers in Pakistan', 'regional demand for specific services in Pakistan', 'competitor analysis of local services startups in Pakistan']
+2026-07-14 12:24:40 | INFO     | src.tools.search:search_web:46 - Query 'top service businesses in Pakistan under 2 million investment' -> 5 results
+2026-07-14 12:24:44 | INFO     | src.tools.search:search_web:46 - Query 'recent market share of major service providers in Pakistan' -> 5 results
+2026-07-14 12:24:47 | INFO     | src.tools.search:search_web:46 - Query 'regional demand for specific services in Pakistan' -> 5 results
+2026-07-14 12:24:52 | INFO     | src.tools.search:search_web:46 - Query 'competitor analysis of local services startups in Pakistan' -> 5 results
+2026-07-14 12:24:54 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 67 chunks into 'business_intel_research'
+2026-07-14 12:24:54 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 67 chunks
+2026-07-14 12:24:55 | INFO     | src.agents.planner:review_and_replan:73 - Loop 2: enough_info=False, gap_queries=['top service businesses in Pakistan under 2 million investment', 'recent market share of major service providers in Pakistan', 'regional demand for specific services in Pakistan', 'competitor analysis of local services startups in Pakistan']
+2026-07-14 12:24:56 | INFO     | src.tools.search:search_web:46 - Query 'top service businesses in Pakistan under 2 million investment' -> 5 results
+2026-07-14 12:24:57 | INFO     | src.tools.search:search_web:46 - Query 'recent market share of major service providers in Pakistan' -> 5 results
+2026-07-14 12:24:58 | INFO     | src.tools.search:search_web:46 - Query 'regional demand for specific services in Pakistan' -> 5 results
+2026-07-14 12:24:59 | INFO     | src.tools.search:search_web:46 - Query 'competitor analysis of local services startups in Pakistan' -> 5 results
+2026-07-14 12:25:01 | INFO     | src.vectorstore.chroma_store:add_documents:43 - Indexed 67 chunks into 'business_intel_research'
+2026-07-14 12:25:01 | INFO     | src.agents.researcher:research:44 - Researcher collected 20 results, indexed 67 chunks
+2026-07-14 12:25:03 | INFO     | src.agents.fact_checker:retrieve_and_fact_check:50 - Retrieved 10 chunks, extracted 7 claims
+2026-07-14 12:25:03 | INFO     | src.agents.critic:critique:45 - Critic raised 3 notes, 3 missing viewpoints
+2026-07-14 12:25:07 | INFO     | src.agents.writer:write_report:83 - Report written, confidence=70%, sources=35
+2026-07-14 12:25:07 | INFO     | src.pipeline.graph:run_research:70 - Research run complete
+2026-07-14 12:44:48 | INFO     | src.reporting.pdf_export:markdown_to_pdf:44 - PDF written to data\processed\dfd8d4b5-853c-4054-96c8-684605f18a65.pdf

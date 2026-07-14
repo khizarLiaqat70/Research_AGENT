@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BI Research</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #191a1a;
+    --bg-elevated: #212325;
+    --bg-card: #26282a;
+    --bg-card-hover: #2d3032;
+    --border: #34373a;
+    --text: #e9eae7;
+    --text-muted: #94989a;
+    --text-faint: #6a6e70;
+    --accent: #20b8cd;
+    --accent-dim: #163f47;
+    --accent-glow: rgba(32, 184, 205, 0.35);
+    --good: #3ecf8e;
+    --warn: #e8b339;
+    --bad: #e2574c;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent-dim); color: var(--text); }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ---------- Layout shell ---------- */
+  .shell { display: flex; min-height: 100vh; }
+
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--bg-elevated);
+    border-right: 1px solid var(--border);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 0 4px; }
+  .brand-mark {
+    width: 26px; height: 26px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), #0f6672);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: #071417;
+  }
+  .brand-name { font-size: 14px; font-weight: 600; letter-spacing: 0.01em; }
+
+  .new-btn {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    color: var(--text); font-size: 13px; font-weight: 500;
+    padding: 9px 12px; border-radius: 9px; cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .new-btn:hover { background: var(--bg-card-hover); border-color: #454850; }
+
+  .sidebar-label {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--text-faint); padding: 6px 4px 0;
+  }
+  .thread-list { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; flex: 1; }
+  .thread-item {
+    padding: 9px 10px; border-radius: 8px; font-size: 13px; color: var(--text-muted);
+    cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: background 0.15s, color 0.15s;
+  }
+  .thread-item:hover { background: var(--bg-card); color: var(--text); }
+  .thread-item.active { background: var(--bg-card); color: var(--text); }
+  .thread-meta { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+  /* ---------- Hero (empty state) ---------- */
+  .hero {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 40px 20px; text-align: center; transition: all 0.3s ease;
+  }
+  .hero.compact { flex: none; padding: 22px 20px 18px; }
+  .hero-title {
+    font-size: 30px; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.01em;
+  }
+  .hero.compact .hero-title, .hero.compact .hero-sub { display: none; }
+  .hero-sub { color: var(--text-muted); font-size: 15px; margin: 0 0 28px; }
+
+  .search-wrap { width: 100%; max-width: 640px; }
+  .search-box {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 6px 8px 6px 18px;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .search-box.focused { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-glow); }
+  .search-box input {
+    flex: 1; background: none; border: none; outline: none;
+    color: var(--text); font-size: 15px; font-family: inherit; padding: 10px 0;
+  }
+  .search-box input::placeholder { color: var(--text-faint); }
+  .send-btn {
+    width: 36px; height: 36px; border-radius: 11px; border: none;
+    background: var(--accent); color: #06181b; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .send-btn:hover { background: #2ccbe2; }
+  .send-btn:active { transform: scale(0.94); }
+  .send-btn:disabled { background: #3a3d3f; color: var(--text-faint); cursor: not-allowed; }
+  .search-hint { font-size: 12px; color: var(--text-faint); margin-top: 10px; }
+
+  /* ---------- Content area ---------- */
+  .content { flex: 1; overflow-y: auto; padding: 0 24px 60px; }
+  .content-inner { max-width: 880px; margin: 0 auto; }
+
+  #status {
+    display: none; align-items: center; gap: 10px; padding: 14px 16px;
+    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px;
+    margin: 0 0 20px; font-size: 13px; color: var(--text-muted);
+  }
+  .spinner { width: 15px; height: 15px; border: 2px solid #3a3d3f; border-top-color: var(--accent); border-radius: 50%; animation: spin 0.7s linear infinite; flex-shrink: 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  #error {
+    display: none; padding: 14px 16px; background: #2a1d1c; border: 1px solid #4a2c29;
+    color: #f0a89e; border-radius: 10px; margin-bottom: 20px; font-size: 13px;
+  }
+
+  #report-card { display: none; }
+
+  .report-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 18px; gap: 14px; flex-wrap: wrap;
+  }
+  .report-query { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+
+  .topbar-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+  .gauge-wrap { display: flex; align-items: center; gap: 8px; }
+  .gauge-label { font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .pdf-btn {
+    display: flex; align-items: center; gap: 7px;
+    background: var(--bg-card); border: 1px solid var(--border); color: var(--text);
+    font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 9px; cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .pdf-btn:hover { background: var(--bg-card-hover); border-color: var(--accent); }
+
+  /* ---------- Sources rail ---------- */
+  .sources-rail-label { font-size: 12px; color: var(--text-faint); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .sources-rail {
+    display: flex; gap: 10px; overflow-x: auto; padding-bottom: 14px; margin-bottom: 18px;
+    scrollbar-width: thin;
+  }
+  .source-card {
+    flex-shrink: 0; width: 168px; background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 13px 14px; cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  }
+  .source-card:hover { background: var(--bg-card-hover); border-color: #454850; transform: translateY(-1px); }
+  .source-card-num { font-size: 10px; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+  .source-card-domain { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text); font-weight: 500; }
+  .source-card-domain img { width: 15px; height: 15px; border-radius: 3px; flex-shrink: 0; }
+  .source-card-domain span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ---------- Report body (serif, editorial) ---------- */
+  .report-body {
+    font-family: 'Source Serif 4', Georgia, serif; font-size: 16.5px; line-height: 1.7;
+    color: #dcdedb;
+  }
+  .report-body h1 { display: none; } /* title already shown in topbar */
+  .report-body h2 {
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
+    margin: 30px 0 12px; padding-top: 18px; border-top: 1px solid var(--border);
+  }
+  .report-body h2:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+  .report-body p { margin: 0 0 14px; }
+  .report-body ul { margin: 0 0 14px; padding-left: 22px; }
+  .report-body li { margin-bottom: 6px; }
+  .report-body a { color: var(--accent); }
+  .report-body strong { color: var(--text); font-weight: 600; }
+
+  #history-empty { color: var(--text-faint); font-size: 12px; padding: 8px 4px; }
+
+  @media (max-width: 760px) {
+    .sidebar { display: none; }
+    .hero-title { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">BI</div>
+      <div class="brand-name">Research Agent</div>
+    </div>
+    <button class="new-btn" onclick="resetToHero()">
+      <span>+</span> New research
+    </button>
+    <div class="sidebar-label">Recent</div>
+    <div class="thread-list" id="threadList">
+      <div id="history-empty">No sessions yet</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="hero" id="hero">
+      <h1 class="hero-title">What market are we researching?</h1>
+      <p class="hero-sub">Multi-agent business intelligence — market sizing, competitors, trends &amp; risks.</p>
+      <div class="search-wrap">
+        <div class="search-box" id="searchBox">
+          <input type="text" id="queryInput" placeholder="Ask about a market, product category, or competitor..." />
+          <button class="send-btn" id="runBtn" onclick="runResearch()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <div class="search-hint">Typically takes 30–90 seconds — runs live web research, not cached answers.</div>
+      </div>
+    </div>
+
+    <div class="content" id="contentArea" style="display:none;">
+      <div class="content-inner">
+        <div id="status"><div class="spinner"></div><span id="statusText">Researching...</span></div>
+        <div id="error"></div>
+
+        <div id="report-card">
+          <div class="report-topbar">
+            <div class="report-query" id="reportQuery"></div>
+            <div class="topbar-right">
+              <div class="gauge-wrap">
+                <svg id="gauge" width="34" height="34" viewBox="0 0 36 36">
+                  <circle cx="18" cy="18" r="15.5" fill="none" stroke="#34373a" stroke-width="3"/>
+                  <circle id="gaugeArc" cx="18" cy="18" r="15.5" fill="none" stroke="#20b8cd" stroke-width="3"
+                          stroke-dasharray="97.4" stroke-dashoffset="97.4" stroke-linecap="round"
+                          transform="rotate(-90 18 18)"/>
+                  <text id="gaugeText" x="18" y="21" text-anchor="middle" font-size="10" fill="#e9eae7" font-family="Inter">0%</text>
+                </svg>
+                <span class="gauge-label">Confidence</span>
+              </div>
+              <button class="pdf-btn" onclick="downloadPdf()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                PDF
+              </button>
+            </div>
+          </div>
+
+          <div id="sourcesSection">
+            <div class="sources-rail-label" id="sourcesLabel"></div>
+            <div class="sources-rail" id="sourcesRail"></div>
+          </div>
+
+          <div class="report-body" id="reportBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentSessionId = null;
+let cycleTimer = null;
+
+const EXAMPLES = [
+  "Competitive landscape for no-code app builders",
+  "EV charging network market in Southeast Asia",
+  "Market size for AI coding assistants",
+  "Competitor analysis: Notion vs Airtable vs ClickUp",
+  "Trends in vertical SaaS for healthcare"
+];
+
+function cyclePlaceholder() {
+  const input = document.getElementById('queryInput');
+  let i = 0;
+  input.placeholder = EXAMPLES[0];
+  cycleTimer = setInterval(() => {
+    if (document.activeElement === input || input.value) return;
+    i = (i + 1) % EXAMPLES.length;
+    input.placeholder = EXAMPLES[i];
+  }, 3200);
+}
+cyclePlaceholder();
+
+const searchBox = document.getElementById('searchBox');
+document.getElementById('queryInput').addEventListener('focus', () => searchBox.classList.add('focused'));
+document.getElementById('queryInput').addEventListener('blur', () => searchBox.classList.remove('focused'));
+document.getElementById('queryInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') runResearch(); });
+
+function resetToHero() {
+  document.getElementById('hero').classList.remove('compact');
+  document.getElementById('contentArea').style.display = 'none';
+  document.getElementById('queryInput').value = '';
+  currentSessionId = null;
+  setActiveThread(null);
+}
+
+async function runResearch() {
+  const input = document.getElementById('queryInput');
+  const query = input.value.trim();
+  if (!query) return;
+
+  const runBtn = document.getElementById('runBtn');
+  const status = document.getElementById('status');
+  const errorBox = document.getElementById('error');
+  const reportCard = document.getElementById('report-card');
+
+  document.getElementById('hero').classList.add('compact');
+  document.getElementById('contentArea').style.display = 'block';
+
+  runBtn.disabled = true;
+  status.style.display = 'flex';
+  errorBox.style.display = 'none';
+  reportCard.style.display = 'none';
+
+  try {
+    const res = await fetch('/research/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Request failed');
+
+    currentSessionId = data.session_id;
+    renderReport(query, data);
+    loadHistory();
+  } catch (e) {
+    errorBox.textContent = 'Something went wrong: ' + e.message;
+    errorBox.style.display = 'block';
+  } finally {
+    runBtn.disabled = false;
+    status.style.display = 'none';
+  }
+}
+
+function domainOf(url) {
+  try { return new URL(url).hostname.replace('www.', ''); } catch (e) { return url; }
+}
+
+function renderReport(query, data) {
+  document.getElementById('reportQuery').textContent = query;
+  setGauge(data.confidence_score || 0);
+  renderSources(data.sources || []);
+  document.getElementById('reportBody').innerHTML = simpleMarkdownToHtml(stripSourcesSection(data.report_markdown || ''));
+  document.getElementById('report-card').style.display = 'block';
+}
+
+function setGauge(pct) {
+  pct = Math.max(0, Math.min(100, pct));
+  const circumference = 2 * Math.PI * 15.5;
+  const offset = circumference - (pct / 100) * circumference;
+  const arc = document.getElementById('gaugeArc');
+  arc.setAttribute('stroke-dasharray', circumference.toFixed(1));
+  arc.setAttribute('stroke-dashoffset', offset.toFixed(1));
+  arc.setAttribute('stroke', pct >= 70 ? '#3ecf8e' : pct >= 40 ? '#e8b339' : '#e2574c');
+  document.getElementById('gaugeText').textContent = pct + '%';
+}
+
+function renderSources(sources) {
+  const rail = document.getElementById('sourcesRail');
+  const label = document.getElementById('sourcesLabel');
+  rail.innerHTML = '';
+  label.textContent = sources.length ? `Sources · ${sources.length}` : '';
+  sources.forEach((url, idx) => {
+    const domain = domainOf(url);
+    const card = document.createElement('div');
+    card.className = 'source-card';
+    card.onclick = () => window.open(url, '_blank');
+    card.innerHTML = `
+      <div class="source-card-num">[${idx + 1}]</div>
+      <div class="source-card-domain">
+        <img src="https://www.google.com/s2/favicons?domain=${domain}&sz=32" alt="" onerror="this.style.display='none'">
+        <span>${domain}</span>
+      </div>
+    `;
+    rail.appendChild(card);
+  });
+}
+
+function stripSourcesSection(md) {
+  // Sources are rendered as cards above, not duplicated in the serif body.
+  return md.replace(/##\s*Sources[\s\S]*?(?=\n##\s|$)/i, '');
+}
+
+function downloadPdf() {
+  if (!currentSessionId) return;
+  window.open(`/research/sessions/${currentSessionId}/pdf`, '_blank');
+}
+
+async function loadHistory() {
+  try {
+    const res = await fetch('/research/sessions');
+    const sessions = await res.json();
+    const list = document.getElementById('threadList');
+    list.innerHTML = '';
+    if (!sessions.length) {
+      list.innerHTML = '<div id="history-empty">No sessions yet</div>';
+      return;
+    }
+    sessions.forEach(s => {
+      const div = document.createElement('div');
+      div.className = 'thread-item' + (s.session_id === currentSessionId ? ' active' : '');
+      div.dataset.sessionId = s.session_id;
+      div.innerHTML = `${s.query}<div class="thread-meta">${s.status} · ${s.confidence_score}%</div>`;
+      div.onclick = () => openSession(s.session_id, s.query);
+      list.appendChild(div);
+    });
+  } catch (e) { /* non-fatal */ }
+}
+
+function setActiveThread(sessionId) {
+  document.querySelectorAll('.thread-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.sessionId === sessionId);
+  });
+}
+
+async function openSession(sessionId, query) {
+  const res = await fetch(`/research/sessions/${sessionId}`);
+  const data = await res.json();
+  if (data.report) {
+    currentSessionId = sessionId;
+    document.getElementById('hero').classList.add('compact');
+    document.getElementById('contentArea').style.display = 'block';
+    renderReport(query || data.report.query, { confidence_score: data.confidence_score, report_markdown: data.report.report_markdown, sources: data.report.sources });
+    setActiveThread(sessionId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+// Minimal markdown renderer — headers, bullets, links, bold, paragraphs.
+function simpleMarkdownToHtml(mdText) {
+  const escaped = mdText.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const withLinks = escaped.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank">$1</a>');
+  const withBold = withLinks.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  const lines = withBold.split('\n');
+  let html = '', inList = false;
+  for (const line of lines) {
+    if (/^# /.test(line)) { closeList(); html += `<h1>${line.slice(2)}</h1>`; }
+    else if (/^## /.test(line)) { closeList(); html += `<h2>${line.slice(3)}</h2>`; }
+    else if (/^[-*] /.test(line)) {
+      if (!inList) { html += '<ul>'; inList = true; }
+      html += `<li>${line.slice(2)}</li>`;
+    } else if (line.trim() === '') { closeList(); }
+    else { closeList(); html += `<p>${line}</p>`; }
+  }
+  closeList();
+  return html;
+  function closeList() { if (inList) { html += '</ul>'; inList = false; } }
+}
+
+loadHistory();
+</script>
+
+</body>
+</html>

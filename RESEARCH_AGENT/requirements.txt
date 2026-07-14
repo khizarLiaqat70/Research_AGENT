@@ -1,0 +1,41 @@
+# --- LLM (free tier, hosted inference -> no local GPU/CPU load) ---
+groq==0.11.0
+
+# --- Search (free tier: 1000 req/month) ---
+tavily-python==0.5.0
+
+# --- Orchestration ---
+langgraph==0.2.39
+langchain-core==0.3.15
+
+# --- Embeddings (small model, runs fine on CPU) ---
+sentence-transformers==3.2.1
+
+# --- Vector store (local, file-based, CPU only) ---
+chromadb==0.5.18
+
+# --- Scraping fallback (Tavily usually returns content, this is a backup) ---
+trafilatura==1.12.2
+requests==2.32.3
+
+# --- API layer ---
+fastapi==0.115.4
+uvicorn[standard]==0.32.0
+
+# --- DB (MVP session/report storage) ---
+sqlalchemy==2.0.36
+
+# --- Config / validation ---
+pydantic==2.9.2
+pydantic-settings==2.6.1
+python-dotenv==1.0.1
+
+# --- Logging ---
+loguru==0.7.2
+
+# --- Testing ---
+pytest==8.3.3
+pytest-mock==3.14.0
+streamlit
+reportlab
+requests

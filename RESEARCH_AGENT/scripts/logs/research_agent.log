@@ -1,0 +1,16 @@
+2026-07-13 14:04:24 | WARNING  | src.llm.client:__init__:23 - GROQ_API_KEY is not set — LLM calls will fail until you add it to .env
+2026-07-13 14:06:31 | WARNING  | src.llm.client:__init__:23 - GROQ_API_KEY is not set — LLM calls will fail until you add it to .env
+2026-07-13 14:07:08 | INFO     | src.pipeline.graph:run_research:67 - Starting research run: Competitive landscape for no-code app builders
+2026-07-13 14:07:12 | ERROR    | src.agents.planner:plan_initial_queries:46 - Planner failed, falling back to naive query: Connection error.
+2026-07-13 14:07:12 | INFO     | src.agents.planner:plan_initial_queries:49 - Planned 1 initial queries
+2026-07-13 14:07:12 | WARNING  | src.tools.search:search_web:22 - TAVILY_API_KEY not set — returning empty results
+2026-07-13 14:07:12 | INFO     | src.agents.researcher:research:44 - Researcher collected 0 results, indexed 0 chunks
+2026-07-13 14:07:14 | ERROR    | src.agents.planner:review_and_replan:70 - Replan check failed, stopping loop: Connection error.
+2026-07-13 14:07:14 | INFO     | src.agents.planner:review_and_replan:73 - Loop 1: enough_info=True, gap_queries=[]
+2026-07-13 14:07:17 | ERROR    | src.agents.fact_checker:retrieve_and_fact_check:47 - Fact checking failed: Connection error.
+2026-07-13 14:07:17 | INFO     | src.agents.fact_checker:retrieve_and_fact_check:50 - Retrieved 0 chunks, extracted 0 claims
+2026-07-13 14:07:20 | ERROR    | src.agents.critic:critique:42 - Critic failed: Connection error.
+2026-07-13 14:07:20 | INFO     | src.agents.critic:critique:45 - Critic raised 0 notes, 0 missing viewpoints
+2026-07-13 14:07:23 | ERROR    | src.agents.writer:write_report:77 - Writer failed: Connection error.
+2026-07-13 14:07:23 | INFO     | src.agents.writer:write_report:83 - Report written, confidence=50%, sources=0
+2026-07-13 14:07:23 | INFO     | src.pipeline.graph:run_research:70 - Research run complete
